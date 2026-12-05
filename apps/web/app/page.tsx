@@ -6,7 +6,7 @@ export default async function Page() {
   const todos = await prisma.todos.findMany()
 
   return (
-    <div>
+    <div className='flex justify-center items-center h-100vh'>
       <h1>Welcome to the Web App</h1>
       <h2>Users:</h2>
       <ul className="text-blue-500 text-lg font-semibold mb-4">
