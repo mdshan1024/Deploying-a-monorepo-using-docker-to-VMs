@@ -26,4 +26,4 @@ jobs:
           context: .
           file: ./docker/Dockerfile.BE
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/todo-backend:${{ github.sha }}
+          tags: ${{ secrets.DOCKER_USERNAME }}/todoapp-backend:${{ github.sha }}
