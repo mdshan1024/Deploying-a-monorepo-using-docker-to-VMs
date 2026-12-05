@@ -1,0 +1,26 @@
+FROM node:20-alpine
+
+WORKDIR /usr/src/app
+
+ARG DATABASE_URL
+
+COPY ./packages ./
+COPY ./package-lock.json ./
+
+COPY ./package.json ./
+COPY ./turbo.json ./
+
+COPY ./apps/web ./apps/web
+
+COPY . . 
+
+RUN npm install
+RUN npm run db:migrate
+RUN DATABASE_URL=${DATABASE_URL} npx turbo run build --filter=web...
+RUN echo "DATABASE_URL=$DATABASE_URL"
+
+
+
+EXPOSE 3000
+
+CMD ["npm", "run", "start:web"]

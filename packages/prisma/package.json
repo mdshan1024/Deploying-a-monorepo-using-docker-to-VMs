@@ -2,9 +2,12 @@
   "name": "@repo/db",
   "version": "1.0.0",
   "description": "This package contains the Prisma client for database access.",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "exports": {
-    "./client": "./src/index.ts"
+    "./client": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -b"
   },
   "keywords": [],
   "author": "",

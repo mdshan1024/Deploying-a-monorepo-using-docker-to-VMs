@@ -58,11 +58,7 @@ app.post("/todos", async (req, res) => {
             data: {
                 title,
                 completed,
-                user: {
-                    connect: {
-                        id: userId
-                    }
-                }
+                userId
             }
         });
         res.status(201).json(newTodo);
