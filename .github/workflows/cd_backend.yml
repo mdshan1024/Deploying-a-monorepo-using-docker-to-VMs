@@ -33,4 +33,4 @@ jobs:
         run: |
           echo "${{ secrets.SECRET_KEY }}" &> ~/ssh_key
           chmod 700 /home/runner/ssh_key
-          ssh -o StrictHostKeyChecking=no -i ~/ssh_key ubuntu@3.110.175.184 -t "docker run -d --name user_backend --network user-network -p 3000:3000 --env-file .env mohdshan1024/todo-backend:${{ github.sha }}"        
+          ssh -o StrictHostKeyChecking=no -i ~/ssh_key ubuntu@3.110.175.184 -t "docker run -d --name user_backend -p 3000:3000 mohdshan1024/todo-backend:${{ github.sha }}"        
