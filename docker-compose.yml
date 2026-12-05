@@ -1,0 +1,23 @@
+services:
+  todo_db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mynameisshan
+      POSTGRES_DB: taskdb
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  user_backend:
+    image: mohdshan1024/todo-backend:16632d0aa6805a9008de1e234e16318e61fd11ca
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:mynameisshan@todo_db:5432/taskdb
+    depends_on:
+      - todo_db
+
+volumes:
+  pg_data:
