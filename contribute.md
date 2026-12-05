@@ -136,7 +136,7 @@ docker build -f docker/Dockerfile.BE -t turborepo-http .
 docker build -f docker/Dockerfile.WS -t turborepo-ws .
 ```
 
-The Dockerfiles require `DATABASE_URL` while they build and migrate the Prisma database. Supply it only through a local environment variable or your deployment platform's secret mechanism.
+The Dockerfiles generate the Prisma client during the image build and run database migrations when the backend or WebSocket container starts. Provide `DATABASE_URL` to those containers at runtime using your deployment platform's secret mechanism; do not put production credentials in Docker build arguments or source control. The web image does not run migrations.
 
 ## Before submitting a pull request
 

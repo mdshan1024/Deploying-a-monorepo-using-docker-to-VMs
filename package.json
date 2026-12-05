@@ -7,6 +7,7 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
+    "db:generate": "cd packages/prisma && npx prisma generate",
     "db:migrate": "cd packages/prisma && npx prisma migrate deploy && npx prisma generate && cd ../..",
     "start:web": "cd apps/web && npm run dev",
     "start:ws": "cd apps/ws-server && npm run dev",
